@@ -1,0 +1,3 @@
+winsdk
+pystray
+Pillow
