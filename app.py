@@ -5,9 +5,9 @@ from pathlib import Path
 from pystray import Icon, Menu, MenuItem
 
 # Import des modules locaux
-import media_manager
-import image_processor
-import system_utils
+import src.media_manager as media_manager
+import src.image_processor as image_processor
+import src.system_utils as system_utils
 
 class MusicWallpaperApp:
     def __init__(self):
