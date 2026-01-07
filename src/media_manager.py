@@ -10,6 +10,7 @@ async def fetch_current_media_data() -> Optional[Dict[str, Any]]:
     """
     try:
         sessions = await SessionManager.request_async()
+        
         session = sessions.get_current_session()
         if not session:
             return None
@@ -20,6 +21,7 @@ async def fetch_current_media_data() -> Optional[Dict[str, Any]]:
 
         # Extraction de l'image (thumbnail) si elle existe
         image_data = None
+        
         if props.thumbnail:
             stream = await props.thumbnail.open_read_async()
             reader = DataReader(stream.get_input_stream_at(0))

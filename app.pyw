@@ -39,6 +39,7 @@ class MusicWallpaperApp:
                         bytearray(data["image_data"]), 
                         self.temp_path
                     )
+
                     
                     if success:
                         system_utils.apply_wallpaper(self.temp_path)

@@ -66,6 +66,8 @@ def set_autostart(enabled: bool):
         print(f"[System] Erreur Registre : {e}")
         return False
 
+
+
 def is_autostart_enabled() -> bool:
     """Vérifie si le lancement au démarrage est activé dans le registre."""
     app_name = "MusicWallpaperSync"
