@@ -5,12 +5,12 @@ import winreg
 from PIL import Image, ImageDraw
 
 def apply_wallpaper(image_path: str):
-    """Applique l'image spécifiée comme fond d'écran Windows."""
+    """Applique l'image spécifiée comme fond d'écran Windows (Mode statique)."""
     try:
-        # SPI_SETDESKWALLPAPER = 20
-        ctypes.windll.user32.SystemParametersInfoW(20, 0, image_path, 3)
+        if os.path.exists(image_path):
+            ctypes.windll.user32.SystemParametersInfoW(20, 0, image_path, 3)
     except Exception as e:
-        print(f"[System] Erreur wallpaper : {e}")
+        print(f"[System Utils] Erreur wallpaper : {e}")
 
 def create_default_tray_icon():
     """Génère une icône tray premium aux couleurs de la DA."""
@@ -44,40 +44,18 @@ def create_default_tray_icon():
 
     return final_icon
 
+
 def set_autostart(enabled: bool):
-    """Active ou désactive le lancement au démarrage via le registre Windows."""
-    app_name = "MusicWallpaperSync"
-    # Chemin vers l'exécutable actuel (marche pour .py et .exe)
-    app_path = f'"{os.path.realpath(sys.argv[0])}"'
-    
-    key_path = r"Software\Microsoft\Windows\CurrentVersion\Run"
+    """Gère le lancement au démarrage via le registre Windows."""
+    name = "MusicWallpaperSync"
+    path = f'"{os.path.realpath(sys.argv[0])}"'
     try:
-        key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, key_path, 0, winreg.KEY_ALL_ACCESS)
+        key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Run", 0, winreg.KEY_ALL_ACCESS)
         if enabled:
-            winreg.SetValueEx(key, app_name, 0, winreg.REG_SZ, app_path)
+            winreg.SetValueEx(key, name, 0, winreg.REG_SZ, path)
         else:
-            try:
-                winreg.DeleteValue(key, app_name)
-            except FileNotFoundError:
-                pass
+            try: winreg.DeleteValue(key, name)
+            except: pass
         winreg.CloseKey(key)
         return True
-    except Exception as e:
-        print(f"[System] Erreur Registre : {e}")
-        return False
-
-
-
-def is_autostart_enabled() -> bool:
-    """Vérifie si le lancement au démarrage est activé dans le registre."""
-    app_name = "MusicWallpaperSync"
-    key_path = r"Software\Microsoft\Windows\CurrentVersion\Run"
-    try:
-        key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, key_path, 0, winreg.KEY_READ)
-        winreg.QueryValueEx(key, app_name)
-        winreg.CloseKey(key)
-        return True
-    except FileNotFoundError:
-        return False
-    except Exception:
-        return False
+    except: return False

@@ -1,3 +1,5 @@
 winsdk
 pystray
 Pillow
+numpy
+PySide6

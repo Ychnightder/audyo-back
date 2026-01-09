@@ -1,2 +1,2 @@
-python -m PyInstaller --noconsole --onefile --clean --collect-all pystray app.py
+python -m PyInstaller --noconsole --onefile --clean --collect-all pystray app.pyw
    
