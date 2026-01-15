@@ -2,42 +2,22 @@ import io
 import random
 import numpy as np
 from PIL import Image, ImageFilter, ImageEnhance, ImageOps, ImageDraw
+import urllib
 
-def generate_engine_assets(raw_image_data, width=1920, height=1080):
-    """
-    Génère les composants graphiques séparés pour le moteur animé.
-    Cette fonction est appelée par active_desktop.py.
-    """
-    if raw_image_data is None:
-        return None
-        
-    try:
-        data = bytearray(raw_image_data)
-        with Image.open(io.BytesIO(data)) as img:
-            if img.mode != "RGB":
-                img = img.convert("RGB")
-            
-            # 1. Fond flou assombri (Qualité Lanczos)
-            bg = img.resize((width, height), Image.Resampling.LANCZOS)
-            bg = bg.filter(ImageFilter.GaussianBlur(radius=80))
-            bg = ImageEnhance.Brightness(bg).enhance(0.4)
-            
-            # 2. Pochette avec Simulation HD
-            cover_size = int(height * 0.5)
-            cover = prepare_cover_hd_sim(img, cover_size)
-            cover = ImageOps.expand(cover, border=4, fill='white')
-            
-            # 3. Reflet miroir dégradé
-            reflection = add_reflection(cover)
-            
-            return {
-                "background": bg,
-                "cover": cover,
-                "reflection": reflection
-            }
-    except Exception as e:
-        print(f"[ImageProcessor] Erreur Engine : {e}")
-        return None
+
+def download_youtube_high_res(video_id: str):
+    """Télécharge la miniature HD de YouTube pour une qualité maximale."""
+    urls = [
+        f"https://img.youtube.com/vi/{video_id}/maxresdefault.jpg",
+        f"https://img.youtube.com/vi/{video_id}/hqdefault.jpg"
+    ]
+    for url in urls:
+        try:
+            with urllib.request.urlopen(url) as response:
+                return bytearray(response.read())
+        except: continue
+    return None
+
 
 def create_styled_wallpaper(raw_image_data: bytearray, output_path: str, style: str = "auto", width: int = 1920, height: int = 1080) -> bool:
     """Version statique pour changer le fond d'écran Windows classique via app.pyw."""

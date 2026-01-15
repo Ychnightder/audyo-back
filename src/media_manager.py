@@ -6,7 +6,7 @@ from winsdk.windows.storage.streams import DataReader
 
 async def fetch_current_media_data() -> Optional[Dict[str, Any]]:
     """
-    Récupère les métadonnées de la session média active (Spotify, Chrome, etc.) via l'API Windows.
+    Récupère les métadonnées de la session média active  via l'API Windows.
     """
     try:
         sessions = await SessionManager.request_async()

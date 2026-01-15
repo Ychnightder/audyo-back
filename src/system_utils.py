@@ -12,6 +12,14 @@ def apply_wallpaper(image_path: str):
     except Exception as e:
         print(f"[System Utils] Erreur wallpaper : {e}")
 
+def get_current_wallpaper():
+    """Récupère le chemin du fond d'écran actuel."""
+    try:
+        key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Control Panel\Desktop")
+        path, _ = winreg.QueryValueEx(key, "Wallpaper")
+        return path
+    except: return None
+
 def create_default_tray_icon():
     """Génère une icône tray premium aux couleurs de la DA."""
     size = 64
@@ -44,6 +52,12 @@ def create_default_tray_icon():
 
     return final_icon
 
+def is_autostart_enabled():
+    try:
+        key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Run", 0, winreg.KEY_READ)
+        winreg.QueryValueEx(key, "MusicWallpaperSync")
+        return True
+    except: return False
 
 def set_autostart(enabled: bool):
     """Gère le lancement au démarrage via le registre Windows."""
